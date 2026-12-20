@@ -1,4 +1,4 @@
-baseURL = "https://giang1043.github.io/Work-shop-fcaj/"
+baseURL = "https://giang1043.github.io/"
 relativeURLs = false
 canonifyURLs = true
 defaultContentLanguage = "en"
