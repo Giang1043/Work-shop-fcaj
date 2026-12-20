@@ -8,10 +8,10 @@ chapter: false
 <div class="hero">
   <img class="hero-avatar" src="/images/avatar.png" alt="Ảnh đại diện">
   <div class="hero-text">
-    <h1>Nguyễn Văn A</h1>
+    <h1>Cao Cự Giang</h1>
     <p class="hero-role">Workforce Bootcamp – First Cloud AI Journey</p>
-    <p>Công nghệ thông tin · Đại học Sư phạm Kỹ thuật TP.HCM</p>
-    <p><a href="mailto:Anguyenvan@gmail.com">Anguyenvan@gmail.com</a> · 0989888999</p>
+    <p>Công nghệ phần mềm · Đại học Công nghệ Kỹ thuật TP.HCM</p>
+    <p><a href="mailto:tigiang2004@gmail.com">tigiang2004@gmail.com</a> · 0375104778</p>
   </div>
 </div>
 
@@ -20,8 +20,9 @@ chapter: false
 <div class="info-grid">
   <div class="info-item"><span>Công ty</span><strong>Công ty TNHH Amazon Web Services Viet Nam</strong></div>
   <div class="info-item"><span>Vị trí</span><strong>Workforce Bootcamp – First Cloud AI Journey</strong></div>
-  <div class="info-item"><span>Lớp</span><strong>AWS082025</strong></div>
-  <div class="info-item"><span>Thời gian</span><strong>12/08/2025 – 12/11/2025</strong></div>
+  <div class="info-item"><span>MSSV</span><strong>22110132</strong></div>
+  <div class="info-item"><span>Lớp</span><strong>2211CLST1B</strong></div>
+  <div class="info-item"><span>Thời gian</span><strong>01/10/2026 – 01/01/2027</strong></div>
 </div>
 
 ### Nội dung báo cáo

@@ -8,10 +8,10 @@ chapter: false
 <div class="hero">
   <img class="hero-avatar" src="/images/avatar.png" alt="Profile picture">
   <div class="hero-text">
-    <h1>Nguyen Van A</h1>
+    <h1>Cao Cu Giang</h1>
     <p class="hero-role">Workforce Bootcamp – First Cloud AI Journey</p>
-    <p>Information Technology · Ho Chi Minh City University of Technology and Education</p>
-    <p><a href="mailto:Anguyenvan@gmail.com">Anguyenvan@gmail.com</a> · 0989888999</p>
+    <p>Software Engineering · Ho Chi Minh City University of Technology and Engineering</p>
+    <p><a href="mailto:tigiang2004@gmail.com">tigiang2004@gmail.com</a> · 0375104778</p>
   </div>
 </div>
 
@@ -20,8 +20,9 @@ chapter: false
 <div class="info-grid">
   <div class="info-item"><span>Company</span><strong>Amazon Web Services Viet Nam Company Limited</strong></div>
   <div class="info-item"><span>Position</span><strong>Workforce Bootcamp – First Cloud AI Journey</strong></div>
-  <div class="info-item"><span>Class</span><strong>AWS082025</strong></div>
-  <div class="info-item"><span>Duration</span><strong>12/08/2025 – 12/11/2025</strong></div>
+  <div class="info-item"><span>Student ID</span><strong>22110132</strong></div>
+  <div class="info-item"><span>Class</span><strong>2211CLST1B</strong></div>
+  <div class="info-item"><span>Duration</span><strong>October 1, 2026 – January 1, 2027</strong></div>
 </div>
 
 ### Report Content
