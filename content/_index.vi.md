@@ -5,36 +5,33 @@ weight: 1
 chapter: false
 ---
 
-# Báo cáo thực tập
-### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
+<div class="hero">
+  <img class="hero-avatar" src="/images/avatar.png" alt="Ảnh đại diện">
+  <div class="hero-text">
+    <h1>Nguyễn Văn A</h1>
+    <p class="hero-role">Workforce Bootcamp – First Cloud AI Journey</p>
+    <p>Công nghệ thông tin · Đại học Sư phạm Kỹ thuật TP.HCM</p>
+    <p><a href="mailto:Anguyenvan@gmail.com">Anguyenvan@gmail.com</a> · 0989888999</p>
+  </div>
+</div>
 
-&emsp; **Số điện thoại:** 0989888999
+### Thông tin thực tập
 
-&emsp; **Email:** Anguyenvan@gmail.com
-
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
-
-&emsp; **Ngành:** Công nghệ thông tin
-
-&emsp; **Lớp:** AWS082025
-
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
-
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
-
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
-
-![Ảnh đại diện của bạn](/images/avatar.png)
-
-
+<div class="info-grid">
+  <div class="info-item"><span>Công ty</span><strong>Công ty TNHH Amazon Web Services Viet Nam</strong></div>
+  <div class="info-item"><span>Vị trí</span><strong>Workforce Bootcamp – First Cloud AI Journey</strong></div>
+  <div class="info-item"><span>Lớp</span><strong>AWS082025</strong></div>
+  <div class="info-item"><span>Thời gian</span><strong>12/08/2025 – 12/11/2025</strong></div>
+</div>
 
 ### Nội dung báo cáo
 
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [Các bài blogs đã đăng](3-BlogsPosted/)
-4.  [Các events đã tham gia](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Tự đánh giá](6-Self-evaluation/)
-7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)
+<div class="card-grid">
+  <a class="card" href="1-worklog/"><span class="card-num">01</span><span class="card-title">Worklog</span><span class="card-desc">Mục tiêu, công việc và kết quả từng tuần trong 12 tuần.</span></a>
+  <a class="card" href="2-proposal/"><span class="card-num">02</span><span class="card-title">Proposal</span><span class="card-desc">Đề xuất dự án và kiến trúc AWS.</span></a>
+  <a class="card" href="3-blogsposted/"><span class="card-num">03</span><span class="card-title">Các bài blog đã đăng</span><span class="card-desc">Các bài blog đã viết và dịch.</span></a>
+  <a class="card" href="4-eventparticipated/"><span class="card-num">04</span><span class="card-title">Các sự kiện đã tham gia</span><span class="card-desc">Sự kiện đã tham dự và điều rút ra.</span></a>
+  <a class="card" href="5-workshop/"><span class="card-num">05</span><span class="card-title">Workshop</span><span class="card-desc">Bài lab thực hành từng bước.</span></a>
+  <a class="card" href="6-self-evaluation/"><span class="card-num">06</span><span class="card-title">Tự đánh giá</span><span class="card-desc">Nhìn lại kỹ năng và quá trình làm việc.</span></a>
+  <a class="card" href="7-feedback/"><span class="card-num">07</span><span class="card-title">Chia sẻ, đóng góp ý kiến</span><span class="card-desc">Cảm nhận và góp ý cho chương trình.</span></a>
+</div>

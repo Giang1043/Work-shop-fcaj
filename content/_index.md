@@ -5,40 +5,33 @@ weight: 1
 chapter: false
 ---
 
-    
-# Internship Report
+<div class="hero">
+  <img class="hero-avatar" src="/images/avatar.png" alt="Profile picture">
+  <div class="hero-text">
+    <h1>Nguyen Van A</h1>
+    <p class="hero-role">Workforce Bootcamp – First Cloud AI Journey</p>
+    <p>Information Technology · Ho Chi Minh City University of Technology and Education</p>
+    <p><a href="mailto:Anguyenvan@gmail.com">Anguyenvan@gmail.com</a> · 0989888999</p>
+  </div>
+</div>
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+### Internship Information
 
-### Student Information:
-&emsp; **Full Name:** Nguyen Van A
-
-&emsp; **Phone Number:** 0989888999 
-
-&emsp; **Email:** Anguyenvan@gmail.com
-
-&emsp; **University:** Ho Chi Minh City University of Technology and Education
-
-&emsp; **Major:** Information Technology
-
-&emsp; **Class:** AWS082025
-
-&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
-
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
-
-&emsp; **Internship Duration:** From 12/08/2025 to 12/11/2025
-
-![Your profile picture](/images/avatar.png)
+<div class="info-grid">
+  <div class="info-item"><span>Company</span><strong>Amazon Web Services Viet Nam Company Limited</strong></div>
+  <div class="info-item"><span>Position</span><strong>Workforce Bootcamp – First Cloud AI Journey</strong></div>
+  <div class="info-item"><span>Class</span><strong>AWS082025</strong></div>
+  <div class="info-item"><span>Duration</span><strong>12/08/2025 – 12/11/2025</strong></div>
+</div>
 
 ### Report Content
 
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [BlogsPosted](3-BlogsPosted/)
-4.  [Events Participated](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Self-evaluation](6-Self-evaluation/)
-7.  [Sharing and Feedback](7-Feedback/)
+<div class="card-grid">
+  <a class="card" href="1-worklog/"><span class="card-num">01</span><span class="card-title">Worklog</span><span class="card-desc">Weekly goals, tasks and results over 12 weeks.</span></a>
+  <a class="card" href="2-proposal/"><span class="card-num">02</span><span class="card-title">Proposal</span><span class="card-desc">The project proposal and its AWS architecture.</span></a>
+  <a class="card" href="3-blogsposted/"><span class="card-num">03</span><span class="card-title">Blogs Posted</span><span class="card-desc">Blog posts written and translated.</span></a>
+  <a class="card" href="4-eventparticipated/"><span class="card-num">04</span><span class="card-title">Events Participated</span><span class="card-desc">Events attended and key takeaways.</span></a>
+  <a class="card" href="5-workshop/"><span class="card-num">05</span><span class="card-title">Workshop</span><span class="card-desc">Step-by-step hands-on lab.</span></a>
+  <a class="card" href="6-self-evaluation/"><span class="card-num">06</span><span class="card-title">Self-evaluation</span><span class="card-desc">Reflection on skills and performance.</span></a>
+  <a class="card" href="7-feedback/"><span class="card-num">07</span><span class="card-title">Sharing and Feedback</span><span class="card-desc">Thoughts and suggestions for the program.</span></a>
+</div>
