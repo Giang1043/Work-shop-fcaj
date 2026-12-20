@@ -142,3 +142,10 @@ On 20 December 2026 we ran the five microservices on Amazon EKS with one On-Dema
 | Event publication | The approximate number of available SQS messages increased from zero to one. The team did not inspect the message body. |
 
 We have not yet rebuilt the whole environment from code, and we have not tried updating the UI on its own. Both need spare room in the cluster for new Pods. Next time we will repeat the purchase through the ALB while updating the UI, watch for HTTP errors and check the versions of the other four services.
+
+### Project team
+
+| Full name | Email |
+| --- | --- |
+| Võ Đàm Thành Luân | thanhluanvodam7@gmail.com |
+| Cao Cự Giang | tigiang2004@gmail.com |
