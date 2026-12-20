@@ -1,57 +1,42 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+Period: 16 - 22 November 2026
 
-### Week 7 Objectives:
+### Week 7 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+The group chooses the Amazon EKS cluster configuration for the Retail Store project.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon - Sun | **EKS cluster**<br>The group looked at which parts of the cluster AWS manages and which we must configure. | 16/11/2026 | 22/11/2026 | [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)<br>[Lab 126](https://000126.awsfcaj.com) |
+| Mon - Sun | **EC2 node groups**<br>The group compared running only On-Demand with a mix of On-Demand and Spot. | 16/11/2026 | 22/11/2026 | [Managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html) |
+| Mon - Sun | **Room for Pods**<br>The group counted the Pod slots on each node, including system Pods. | 16/11/2026 | 22/11/2026 | [Choosing an instance type for EKS](https://docs.aws.amazon.com/eks/latest/userguide/choosing-instance-type.html) |
+| Mon - Sun | **Application permissions**<br>The group read about granting AWS permissions to an application through a ServiceAccount. | 16/11/2026 | 22/11/2026 | [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) |
 
-### Week 7 Achievements:
+### Week 7 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+The group chose a mix of On-Demand and Spot, placed the worker nodes in private subnets and used EKS Pod Identity for permissions. This configuration is in section 3 of the [Proposal](../../2-proposal/).
 
-* Successfully created and configured an AWS Free Tier account.
+### Main lessons
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+#### Kubernetes objects in the workshop
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+- An image is the packaged application and a container is a running copy of it. Retail Store uses existing images on Amazon ECR Public.
+- A Pod runs containers. A Deployment keeps the declared number of Pods and creates a new one when an old one is lost.
+- A Service keeps a fixed name for a group of Pods. The UI calls `http://catalog`, so it needs no change when the IP of the Catalog Pod changes.
+- An Ingress declares the way in from outside. The AWS Load Balancer Controller reads it and creates the ALB.
+- A readiness probe tells whether a Pod can accept requests. A Pod that is running but not ready receives no traffic.
 
-* Used AWS CLI to perform basic operations such as:
+#### Cluster and nodes
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+AWS manages the control plane. The rest is the group's job: nodes, add-ons, permissions and networking. Spot instances are cheaper, but AWS can take them back with only two minutes of notice, so the cluster keeps one On-Demand instance.
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+Each instance type has a Pod limit that depends on its network interfaces and IP addresses. A `t3.small`, for example, runs at most 11 Pods. System Pods take slots too. In the run on 20 December, 30 system Pods and 5 application Pods filled all 35 slots of the cluster, so the group could not yet test updating the UI while the store was running.

@@ -1,59 +1,45 @@
 ---
 title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+date: 2026-10-12
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 12/10/2026 - 18/10/2026
 
-### Mục tiêu tuần 2:
+### Mục tiêu tuần 2
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Biết theo dõi chi phí, tìm hỗ trợ và quản lý quyền truy cập trước khi tạo nhiều tài nguyên.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **Kiro và AWS Builder**<br>Tìm hiểu Kiro và AWS Builder. | 12/10/2026 | 18/10/2026 | [Kiro](https://kiro.dev/)<br>[AWS Builder](https://builder.aws.com/) |
+| 2 - CN | **Quản lý chi phí**<br>Làm lab Managing Costs with AWS Budgets. Tạo bốn budget rồi xóa khi dọn lab. | 12/10/2026 | 18/10/2026 | [Lab 7](https://000007.awsfcaj.com/vi/) |
+| 2 - CN | **Hỗ trợ từ AWS**<br>Làm lab Getting Help with AWS Support. Tìm hiểu các gói hỗ trợ và cách mở yêu cầu. | 12/10/2026 | 18/10/2026 | [Lab 9](https://000009.awsfcaj.com/vi/) |
+| 2 - CN | **Quản lý quyền truy cập**<br>Làm lab Access Management with IAM. Tạo nhóm `AdminGroup` và user `AdminUser`, sau đó xóa cả hai. | 12/10/2026 | 18/10/2026 | [Lab 2](https://000002.awsfcaj.com/vi/) |
 
-### Kết quả đạt được tuần 2:
+![Danh sách bốn budget em tạo trong lab](/images/1-Worklog/week2-budgets.png)
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+*Bốn budget em tạo trong lab 7, chụp trước khi xóa.*
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 2
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+Em làm xong ba bài lab. Bốn budget gồm một budget chi phí 100 USD mỗi tháng, một Zero-Spend Budget, một budget theo Savings Plans và một budget giới hạn 10 giờ sử dụng.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Kiến thức và kinh nghiệm chính
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+#### Budgets và Support
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+- AWS Budgets có bốn loại: Cost, Usage, Reservation (RI) và Savings Plans.
+- Khi tạo RI budget phải chọn dịch vụ. Em để trống ô này thì console báo "Service cannot be empty".
+- Budget gửi cảnh báo khi chi phí vượt ngưỡng hoặc được dự báo sẽ vượt. Nó không tự tắt tài nguyên nếu mình chưa cấu hình budget action.
+- AWS Support hiện có bốn gói là Basic, Business Support+, Enterprise Support và Unified Operations. Gói Basic miễn phí và trả lời được câu hỏi về tài khoản, hóa đơn.
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+#### IAM
 
+IAM quản lý việc ai được làm gì với tài nguyên nào. Quyền viết trong policy. Policy gắn vào group để cấp cho nhiều user, hoặc gắn vào role để người dùng hay dịch vụ nhận quyền tạm thời.
 
+Nguyên tắc đặc quyền tối thiểu là chỉ cấp vừa đủ quyền để làm xong việc. Retail Store làm theo nguyên tắc này: Carts được thao tác trên bảng giỏ hàng, Catalog và Orders được đọc thông tin đăng nhập cơ sở dữ liệu, chỉ Orders được gửi tin đến SQS.

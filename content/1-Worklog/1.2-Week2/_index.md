@@ -1,57 +1,45 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-12
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+Period: 12 - 18 October 2026
 
-### Week 2 Objectives:
+### Week 2 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Learn how to track cost, get support and manage access before creating many resources.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon - Sun | **Kiro and AWS Builder**<br>Read about Kiro and AWS Builder. | 12/10/2026 | 18/10/2026 | [Kiro](https://kiro.dev/)<br>[AWS Builder](https://builder.aws.com/) |
+| Mon - Sun | **Cost management**<br>Did the lab Managing Costs with AWS Budgets. Created four budgets and deleted them during cleanup. | 12/10/2026 | 18/10/2026 | [Lab 7](https://000007.awsfcaj.com) |
+| Mon - Sun | **Support from AWS**<br>Did the lab Getting Help with AWS Support. Looked at the support plans and how to open a case. | 12/10/2026 | 18/10/2026 | [Lab 9](https://000009.awsfcaj.com) |
+| Mon - Sun | **Access management**<br>Did the lab Access Management with IAM. Created the `AdminGroup` group and the `AdminUser` user, then deleted both. | 12/10/2026 | 18/10/2026 | [Lab 2](https://000002.awsfcaj.com) |
 
-### Week 2 Achievements:
+![The four budgets I created in the lab](/images/1-Worklog/week2-budgets.png)
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+*The four budgets I created in lab 7, before deleting them.*
 
-* Successfully created and configured an AWS Free Tier account.
+### Week 2 outcomes
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+I finished three labs. The four budgets were a USD 100 monthly cost budget, a Zero-Spend Budget, a Savings Plans budget and a usage budget of 10 hours.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+### Main lessons
 
-* Used AWS CLI to perform basic operations such as:
+#### Budgets and Support
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+- AWS Budgets has four types: Cost, Usage, Reservation (RI) and Savings Plans.
+- An RI budget needs a service. When I left that field empty, the console showed "Service cannot be empty".
+- A budget sends an alert when cost passes the threshold or is forecast to pass it. It does not stop resources unless a budget action is configured.
+- AWS Support currently has four plans: Basic, Business Support+, Enterprise Support and Unified Operations. Basic is free and covers questions about accounts and billing.
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+#### IAM
+
+IAM controls who can do what with which resource. Permissions are written in policies. A policy can be attached to a group to cover many users, or to a role so that a person or a service receives temporary permissions.
+
+Least privilege means granting only what is needed to finish the job. Retail Store follows this rule: Carts can work with the cart table, Catalog and Orders can read the database credentials, and only Orders can send messages to SQS. 

@@ -1,59 +1,38 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 02/11/2026 - 08/11/2026
 
-### Mục tiêu tuần 5:
+### Mục tiêu tuần 5
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Học AWS Lambda và tập vẽ sơ đồ kiến trúc.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **AWS Lambda**<br>Học AWS Lambda. | 02/11/2026 | 08/11/2026 | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)<br>[Lab 22](https://000022.awsfcaj.com/vi/) |
+| 2 - CN | **Sơ đồ AWS**<br>Học cách vẽ sơ đồ AWS và vẽ một sơ đồ workshop mẫu. | 02/11/2026 | 08/11/2026 | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) |
+| 2 - CN | **AWS Skill Builder**<br>Học trên AWS Skill Builder dành cho sinh viên. | 02/11/2026 | 08/11/2026 | [AWS Skill Builder](https://skillbuilder.aws/) |
+| 2 - CN | **FCAJ Community Day**<br>Xem lại buổi FCAJ Community Day ngày 31/10. | 02/11/2026 | 08/11/2026 |  |
 
-### Kết quả đạt được tuần 5:
+### Kết quả đạt được tuần 5
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+Em vẽ được một sơ đồ workshop mẫu.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kiến thức và kinh nghiệm chính
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+#### Lambda
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+Lambda chạy mã khi có sự kiện hoặc lệnh gọi API, còn AWS lo máy chủ, vá lỗi và tăng giảm số bản chạy. Mỗi lần gọi hàm chạy độc lập, không chia sẻ trạng thái, nên dữ liệu cần giữ phải ghi ra ngoài, ví dụ vào DynamoDB.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+Lambda tính tiền theo số lần gọi và thời gian chạy. Retail Store thì khác: năm dịch vụ chạy liên tục trong Pod, và EKS, NAT Gateway, RDS vẫn tính tiền khi không có khách. Đổi lại nhóm chạy được image có sẵn của ứng dụng mà không phải viết lại thành hàm.
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+#### Vẽ sơ đồ
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Sơ đồ AWS lồng các khung theo thứ tự Region, VPC, Availability Zone rồi đến subnet, biểu tượng dịch vụ đặt đúng khung nó thuộc về. S3 và DynamoDB là dịch vụ cấp Region nên nằm ngoài VPC. 

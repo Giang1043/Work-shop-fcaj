@@ -1,57 +1,38 @@
 ---
 title: "Week 5 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+Period: 2 - 8 November 2026
 
-### Week 5 Objectives:
+### Week 5 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Study AWS Lambda and practice drawing architecture diagrams.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon - Sun | **AWS Lambda**<br>Studied AWS Lambda. | 02/11/2026 | 08/11/2026 | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)<br>[Lab 22](https://000022.awsfcaj.com) |
+| Mon - Sun | **AWS diagrams**<br>Learned how to draw AWS diagrams and drew one sample workshop diagram. | 02/11/2026 | 08/11/2026 | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) |
+| Mon - Sun | **AWS Skill Builder**<br>Studied on AWS Skill Builder for students. | 02/11/2026 | 08/11/2026 | [AWS Skill Builder](https://skillbuilder.aws/) |
+| Mon - Sun | **FCAJ Community Day**<br>Watched the FCAJ Community Day of 31 October again. | 02/11/2026 | 08/11/2026 |  |
 
-### Week 5 Achievements:
+### Week 5 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+I drew one sample workshop diagram.
 
-* Successfully created and configured an AWS Free Tier account.
+### Main lessons
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+#### Lambda
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+Lambda runs code when there is an event or an API call, while AWS takes care of servers, patching and scaling. Each invocation runs on its own and shares no state, so data that must be kept has to be written somewhere else, such as DynamoDB.
 
-* Used AWS CLI to perform basic operations such as:
+Lambda charges by the number of calls and the running time. Retail Store is different: its five services run all the time in Pods, and EKS, the NAT Gateway and RDS cost money even without customers. In return, the group can run the existing images of the application without rewriting them as functions.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+#### Drawing diagrams
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+An AWS diagram nests its boxes in the order Region, VPC, Availability Zone, subnet, and each service icon goes in the box it belongs to. S3 and DynamoDB are Regional services, so they sit outside the VPC. 

@@ -1,58 +1,52 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 09/11/2026 - 15/11/2026
 
-### Mục tiêu tuần 6:
+### Mục tiêu tuần 6
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Đọc tiếp về Lambda và DynamoDB, cài công cụ dòng lệnh và viết nháp workshop cho ứng dụng thời tiết.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **AWS Lambda**<br>Đọc tài liệu AWS Lambda và ghi chép ba kiểu chạy của Lambda. | 09/11/2026 | 15/11/2026 | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| 2 - CN | **Amazon DynamoDB**<br>Tìm hiểu bảng, khóa và cách truy vấn. | 09/11/2026 | 15/11/2026 | [Lab 60](https://000060.awsfcaj.com/vi/) |
+| 2 - CN | **AWS CLI**<br>Cài AWS CLI và kết nối với VS Code. | 09/11/2026 | 15/11/2026 | [Lab 11](https://000011.awsfcaj.com/vi/)<br>[AWS Toolkit for VS Code](https://000087.awsfcaj.com) |
+| 3 | **Công cụ hỗ trợ**<br>Cài Agent Toolkit for AWS và bộ hướng dẫn về Lambda web functions cho trợ lý AI trong VS Code. | 10/11/2026 | 10/11/2026 | [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) |
+| 2 - CN | **Nháp workshop thời tiết**<br>Viết phần tổng quan, các bước chuẩn bị và giai đoạn backend (có AI hỗ trợ). | 09/11/2026 | 15/11/2026 | [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| 7 | **Event 4**<br>Tham dự First Cloud AI Journey meetup lần hai. | 14/11/2026 | 14/11/2026 | [Event 4](../../4-eventparticipated/4.4-event4/) |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả đạt được tuần 6
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+Em đã cài AWS CLI, kết nối với VS Code và viết nháp được phần tổng quan, các bước chuẩn bị và giai đoạn backend của ứng dụng thời tiết. Phần giao diện, bản đồ và theo dõi vị trí liên tục chưa viết. Bài workshop chính thức là Retail Store làm chung với Luân nên bản nháp này không nằm trong phần Workshop.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+Nội dung buổi meetup em ghi ở trang [Event 4](../../4-eventparticipated/4.4-event4/).
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Kiến thức và kinh nghiệm chính
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+#### Ba kiểu chạy của Lambda
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+Event Functions chạy khi có sự kiện hoặc lệnh gọi API, mỗi lần gọi là một lượt riêng. Web Functions chạy ứng dụng web Node.js như một máy chủ HTTP mà không cần bộ chuyển đổi. MicroVMs là môi trường tách biệt cho từng người dùng hoặc từng việc, tồn tại tối đa 8 giờ.
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+#### DynamoDB
 
+Bảng trong bản nháp có partition key là `userId` và sort key là `timestamp`. Các bản ghi của cùng một người nằm cạnh nhau theo thứ tự thời gian, nên lấy lịch sử mới nhất bằng Query mà không phải quét cả bảng. Trường `expireAt` dùng cho TTL để DynamoDB tự xóa bản ghi sau 30 ngày. Chế độ on-demand tính tiền theo số lần đọc ghi, hợp với bảng chưa biết trước tải.
 
+Retail Store dùng DynamoDB cho giỏ hàng. Bảng `Items` có thêm chỉ mục `idx_global_customerId` để tìm giỏ theo mã khách. Nhóm dùng chính chỉ mục này khi kiểm tra đơn thử ở [phần 5.7](../../5-workshop/5.7-verify/).
+
+#### Khóa API và quyền
+
+Bản nháp lưu khóa OpenWeatherMap trong Secrets Manager, Lambda đọc lúc chạy nên khóa không nằm trong mã. Retail Store cũng lưu thông tin đăng nhập cơ sở dữ liệu ở Secrets Manager.
+
+Role của Lambda trong bản nháp dùng `AmazonDynamoDBFullAccess` và `SecretsManagerReadWrite`. Hai policy này rộng hơn mức cần. Hàm ghi thời tiết chỉ cần `PutItem` trên một bảng và đọc một secret, hàm đọc lịch sử chỉ cần `Query`. Nếu làm tiếp thì đây là chỗ phải sửa trước.
+
+#### AWS CLI
+
+`aws configure` lưu access key, Region mặc định và định dạng kết quả. Sau đó `aws sts get-caller-identity` cho biết mình đang dùng tài khoản nào. Em dùng lại lệnh này ở tuần 11, khi mở nhầm môi trường lab.

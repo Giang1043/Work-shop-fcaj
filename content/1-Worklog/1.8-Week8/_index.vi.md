@@ -1,59 +1,37 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 23/11/2026 - 29/11/2026
 
-### Mục tiêu tuần 8:
+### Mục tiêu tuần 8
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Nhóm thống nhất cách chia mã Terraform trước khi tạo tài nguyên thật.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **Khởi tạo Terraform**<br>Nhóm xem `terraform init` chuẩn bị những gì cho provider và backend. | 23/11/2026 | 29/11/2026 | [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init) |
+| 2 - CN | **Biến của môi trường**<br>Nhóm tách giá trị riêng của môi trường lab ra tệp `lab.tfvars`. | 23/11/2026 | 29/11/2026 | [Input variables](https://developer.hashicorp.com/terraform/language/values/variables) |
+| 2 - CN | **Đọc plan**<br>Nhóm đọc kết quả `terraform plan` để nhận ra tài nguyên bị thay thế hoặc bị xóa. | 23/11/2026 | 29/11/2026 | [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) |
+| 2 - CN | **Remote state**<br>Nhóm xem cách một phần hạ tầng đọc output từ state của phần khác. | 23/11/2026 | 29/11/2026 | [Remote state](https://developer.hashicorp.com/terraform/language/state/remote-state-data) |
 
-### Kết quả đạt được tuần 8:
+### Kết quả đạt được tuần 8
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+Nhóm tách cấu hình môi trường khỏi phần mã dùng lại. Các tài nguyên tốn phí được bật tắt bằng cờ trong `lab.tfvars`.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kiến thức và kinh nghiệm chính
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+- State là nơi Terraform ghi lại tài nguyên thật ứng với từng khối mã. Mất state thì Terraform không biết tài nguyên nào là của nó.
+- Retail Store lưu state trên S3 và khóa bằng `use_lockfile = true`, để hai người trong nhóm không ghi đè state của nhau.
+- Mạng, EKS và dữ liệu có state riêng. Phần EKS đọc ID của VPC và subnet từ output của phần mạng, nên thứ tự dựng là mạng, EKS, dữ liệu và thứ tự xóa đi ngược lại.
+- `terraform plan` ghi `+` cho thêm, `~` cho sửa, `-` cho xóa và `-/+` cho thay thế. Với cơ sở dữ liệu, `-/+` nghĩa là máy cũ bị xóa nên phải đọc kỹ trước khi nhập `yes`.
+- Tắt một cờ như `enable_eks_addons` làm Terraform lên kế hoạch gỡ phần đó. Vì vậy phải giữ nguyên các cờ khác mỗi lần đổi `lab.tfvars`.
+- State có thể chứa dữ liệu nhạy cảm. Nhóm dùng `password_wo` khi tạo RDS nên mật khẩu không ghi vào state.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Các bước thực hành nằm ở [phần 5.3](../../5-workshop/5.3-network/) và [phần 5.4](../../5-workshop/5.4-eks/) của Workshop.

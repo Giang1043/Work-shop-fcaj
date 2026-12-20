@@ -1,59 +1,62 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-12-07
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 07/12/2026 - 13/12/2026
 
-### Mục tiêu tuần 10:
+### Mục tiêu tuần 10
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Nhóm dựng phần lưu state và mạng cho Retail Store. Với dự án cá nhân, em dựng web server ở hai Region để tuần sau thử Route 53.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - 6 | **Dự án nhóm: lưu state**<br>Tạo bucket S3 lưu state, bật Versioning, mã hóa SSE-S3 và Block Public Access. | 07/12/2026 | 11/12/2026 | [S3 backend](https://developer.hashicorp.com/terraform/language/backend/s3)<br>[Workshop 5.3](../../5-workshop/5.3-network/) |
+| 2 - 7 | **Route 53: đọc tiếp**<br>Đọc về health check, bốn routing policy và cách ALB kiểm tra target, chia tải. | 07/12/2026 | 12/12/2026 | [Routing policy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html)<br>[ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html) |
+| 6 | **Route 53: thiết kế**<br>Thiết kế và vẽ sơ đồ kiến trúc hai Region bằng draw.io. | 11/12/2026 | 11/12/2026 | [Cloud-Route53](https://github.com/Giang1043/Cloud-Route53) |
+| 7 - CN | **Dự án nhóm: VPC**<br>Chuyển state lên S3. Tạo VPC `10.0.0.0/16` có ba subnet public và ba subnet private trên ba Availability Zone. | 12/12/2026 | 13/12/2026 | [Lab 3](https://000003.awsfcaj.com/vi/)<br>[Workshop 5.3](../../5-workshop/5.3-network/) |
+| 7 | **Route 53: hạ tầng hai Region**<br>Viết template `infra/region.yaml` (có AI hỗ trợ) và đưa mã lên GitHub. Tạo hosted zone, key pair, triển khai hai stack, kiểm thử rồi xóa tài nguyên. | 12/12/2026 | 12/12/2026 | [Lab 37](https://000037.awsfcaj.com)<br>[Cloud-Route53](https://github.com/Giang1043/Cloud-Route53) |
+| 7 | **Khóa học cloud**<br>Viết ghi chép về hạ tầng toàn cầu, bảo mật và mạng. | 12/12/2026 | 12/12/2026 |  |
 
-### Kết quả đạt được tuần 10:
+![Sơ đồ kiến trúc hai Region của dự án Route 53](/images/1-Worklog/route53-architecture.png)
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+*Sơ đồ em vẽ cho dự án Route 53. Phần cảnh báo qua SNS ở góc dưới bên phải để sang tuần 12.*
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 10
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+Ở dự án nhóm, state đã nằm trên S3 và VPC của Retail Store đã có. Ở dự án Route 53, mỗi Region có một VPC, hai máy EC2 t3.micro chạy Apache và một ALB. Em gọi mỗi ALB sáu lần bằng curl và cả hai máy phía sau đều có trả lời.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Kiến thức và kinh nghiệm chính
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+#### Ba VPC em đã làm việc cùng
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+| | Lab tuần 3 | Retail Store | Route 53 |
+| :-- | :-- | :-- | :-- |
+| Region | Singapore | `us-east-1` | `us-east-1` và `us-west-2` |
+| Dải địa chỉ | `10.10.0.0/24` | `10.0.0.0/16` | `10.10.0.0/16` và `10.20.0.0/16` |
+| Subnet | 2 public, 2 private | 3 public, 3 private | 2 public ở mỗi Region |
+| Availability Zone | 1 | 3 | 2 ở mỗi Region |
+| Cách tạo | Console | Terraform | CloudFormation |
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+VPC của Retail Store cần dải rộng vì trên EKS mỗi Pod nhận một IP của VPC. Dải `/28` như trong lab chỉ có 11 địa chỉ, không đủ cho 35 Pod. Hai VPC của dự án Route 53 dùng dải khác nhau nên sau này có thể nối peering.
 
+#### Security group
 
+Web server của em nằm trong subnet public nhưng security group chỉ nhận cổng 80 từ security group của ALB và không mở cổng 22. Retail Store viết quy tắc giống vậy cho cơ sở dữ liệu: MySQL chỉ nhận cổng 3306 từ security group của EKS. Dùng security group làm nguồn thì khi máy đổi IP, quy tắc vẫn đúng.
+
+#### Hai lớp kiểm tra sức khỏe
+
+ALB gọi `/health` để loại máy hỏng trong một Region. Health check của Route 53 gọi `/health` qua ALB để biết cả Region còn trả lời không. Một máy hỏng thì ALB tự chuyển sang máy kia, Route 53 chỉ phải đổi hướng khi cả hai máy đều hỏng.
+
+#### CloudFormation và Terraform
+
+CloudFormation giữ trạng thái trong stack ở phía AWS, còn Terraform cần mình chuẩn bị nơi lưu state. Một template `region.yaml` dùng được cho cả hai Region vì dải mạng và key pair là tham số.
+
+#### Thử DNS khi chưa có tên miền
+
+Tên miền của em chưa đăng ký thật nên resolver công cộng không tìm thấy. Em dùng `dig` hỏi thẳng name server của hosted zone. Cách này đủ để thử routing policy nhưng trình duyệt không mở được bằng tên miền đó.

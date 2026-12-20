@@ -1,58 +1,35 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+date: 2026-12-20
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-### Mục tiêu tuần 12:
+Thời gian: 21/12/2026 - 27/12/2026
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Trang này là kế hoạch, viết ngày 20/12/2026. Kết quả sẽ được cập nhật khi hết tuần.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Mục tiêu tuần 12
 
+Thử những phần còn thiếu của workshop rồi dọn tài nguyên, thêm cảnh báo cho dự án Route 53 và hoàn thành báo cáo thực tập.
 
-### Kết quả đạt được tuần 12:
+### Kế hoạch trong tuần
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - 3 | **Dự án nhóm: chạy lại workshop**<br>Dựng lại môi trường từ mã cấu hình, chừa chỗ cho Pod mới, cập nhật riêng UI và đặt lại một đơn qua ALB. | 21/12/2026 | 22/12/2026 | [Workshop 5.7](../../5-workshop/5.7-verify/) |
+| 3 | **Dự án nhóm: dọn tài nguyên**<br>Dọn tài nguyên và sửa Proposal, Workshop theo kết quả mới. | 22/12/2026 | 22/12/2026 | [Workshop 5.8](../../5-workshop/5.8-cleanup/) |
+| 4 | **Route 53: cảnh báo**<br>Tạo SNS topic và CloudWatch alarm theo `HealthCheckStatus` của `us-east-1`, thử nhận email khi tắt EC2. | 23/12/2026 | 23/12/2026 | [Theo dõi health check](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/monitoring-health-checks.html) |
+| 5 | **Route 53: đo failover**<br>Đo ba lần với chu kỳ 30 giây, ba lần với chu kỳ 10 giây và so sánh số giây trung bình. | 24/12/2026 | 24/12/2026 | [Health checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html) |
+| 6 | **Route 53: sơ đồ và bảo mật**<br>Sửa sơ đồ, rà soát cổng mở, IMDSv2 và tìm key, secret còn sót trong repository. | 25/12/2026 | 25/12/2026 | [Cloud-Route53](https://github.com/Giang1043/Cloud-Route53) |
+| 7 | **Route 53: báo cáo**<br>Đưa alarm vào template, lưu log và viết báo cáo. | 26/12/2026 | 26/12/2026 | [Lab 37](https://000037.awsfcaj.com)<br>[Cloud-Route53](https://github.com/Giang1043/Cloud-Route53) |
+| CN | **Báo cáo thực tập**<br>Hoàn thành phần tự đánh giá và góp ý. | 27/12/2026 | 27/12/2026 |  |
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+Nhóm làm workshop trước vì môi trường EKS tốn khoảng 1,27 USD cho mỗi bốn giờ, dọn sớm thì đỡ phí.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+### Câu hỏi cần trả lời
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Khi cập nhật riêng UI, bốn dịch vụ còn lại có giữ nguyên phiên bản và khách có gặp lỗi HTTP không?
+- Với chu kỳ 10 giây và 3 lần lỗi, phát hiện sự cố mất khoảng 30 giây trên lý thuyết. Số đo thật chênh bao nhiêu?
+- Metric của health check chỉ có ở `us-east-1`, nên alarm phải tạo ở Region này. Email báo đến sau khi tắt EC2 bao lâu?

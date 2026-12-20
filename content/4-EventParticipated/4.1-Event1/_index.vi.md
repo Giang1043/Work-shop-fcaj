@@ -1,94 +1,129 @@
 ---
 title: "Event 1"
-date: 2026-10-24
+date: 2026-09-29
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# First Cloud AI Journey meetup (24/10/2026)
+# AWS Cloud and AI Day Hanoi 2026 (29/09/2026)
 
-Buổi meet up diễn ra vào sáng thứ Bảy, từ 9 giờ đến 12 giờ, ở tầng 26 tòa nhà Bitexco. Có 5 phần trình bày về Cloud và AI Agent, phần lớn do các anh đang đi làm ở doanh nghiệp chia sẻ. Em đi với vai trò người tham dự.
+Sự kiện chính tổ chức ở khách sạn JW Marriott Hà Nội. Em dự từ xa, tại điểm xem trực tiếp ở văn phòng AWS thành phố Hồ Chí Minh, tầng 26 tòa nhà Bitexco. Chương trình kéo dài cả ngày thứ Ba, từ 9 giờ đến 17 giờ: buổi sáng là keynote, sau đó đến các phần nói về AI trong phát triển phần mềm.
+
+Trang này ghi những phần em có ảnh hoặc ghi âm, nên không đủ hết các phần trong ngày.
+
+![Phòng xem trực tiếp ở văn phòng AWS, lúc giải lao buổi sáng](/images/4-Event/event1-room.jpg)
+
+*Phòng xem trực tiếp ở văn phòng AWS, lúc giải lao buổi sáng*
 
 ### Diễn giả
 
-- Anh Kiệt Trần, Revve AI
-- Anh Long Huỳnh, Styl Solution
-- Anh Thịnh Nguyễn, Styl Solution
-- Anh Xuân An, Leader AWS Student Builder Group HCMUTE, từng làm backend và hiện làm freelance
-- Anh Khoa Kiều, Technical Lead mảng chuyển đổi số tại ACB
-- Anh Nghị Danh, AI Engineer tại Renova Cloud, AWS Community Builder
+Keynote, theo [trang của sự kiện](https://aws.amazon.com/events/cloud-day-hanoi/):
+
+- Dr. Werner Vogels, CTO của Amazon
+- Eric Yeo, Country General Manager Malaysia, Vietnam, Indochina của AWS
+- Dr. Jens Lottner, CEO của Techcombank
+- Mai Le, Director of Product Management tại Katalon
+
+Các phần sau keynote:
+
+- Tuan Vo, Senior Solutions Architect tại G-AsiaPacific Vietnam
+- Hải Bằng, kỹ sư giải pháp tại Datadog
+- Lại Trung Hiếu, Senior Solutions Architect tại AWS
+- Đại diện của TCBS và GoTyme
 
 ### Nội dung các phần trình bày
 
-#### 1. Hear, Think, Speak: Building a Vietnamese voice-AI contact center on AWS
+#### 1. Keynote: Techcombank và Katalon
 
-Anh Kiệt Trần kể về cách Revve AI dựng một tổng đài Voice AI nói tiếng Việt. Cái khó là độ trễ, vì người gọi nói xong mà phải chờ lâu thì cuộc nói chuyện rất gượng. Trên slide, hệ thống chờ 0,3-1,8 giây để chắc là người gọi đã nói xong, rồi LLM mất thêm khoảng 0,47 giây để trả ra token đầu tiên. Người gọi có thể ngắt lời AI. Riêng mấy tiếng đệm như "vâng", "dạ" thì hệ thống biết để bỏ qua.
+Techcombank cho xem kết quả dùng Kiro, công cụ lập trình bằng AI của AWS. Theo slide, năng suất tăng khoảng 30% sau 3 tháng và tỷ lệ "agentic completion" khoảng 70%. Vai trò trong nhóm cũng đổi. Trước đây solution architect, lập trình viên và business analyst mỗi người lo một khâu, nay một người theo việc từ đầu đến cuối.
 
-![Đường đi của một cuộc gọi trong hệ thống của Revve AI](/images/4-Event/event1-voice-ai.jpg)
+Ngân hàng còn thử AI Frontline từ tháng 5 đến tháng 7/2026. Đây là trợ lý cho nhân viên bán hàng: xem thông tin khách, chuẩn bị cuộc hẹn và gợi ý lời thoại.
 
-*Đường đi của một cuộc gọi trong hệ thống của Revve AI*
+![Slide của Techcombank về kết quả dùng Kiro](/images/4-Event/event1-techcombank.jpg)
 
-Phần demo được chạy trực tiếp tại chỗ. AI gọi điện phỏng vấn sơ tuyển cho vị trí Cloud Engineer bằng tiếng Việt, giọng nói rất tự nhiên.
+*Slide của Techcombank về kết quả dùng Kiro*
 
-Hiện có những model nghe và nói thẳng bằng âm thanh, nhưng Revve AI vẫn đi đường vòng: chuyển giọng nói thành chữ, đưa cho LLM, rồi đọc câu trả lời lên. Làm vậy thì kiểm tra được câu chữ trước khi AI nói ra, và chọn được model hợp với tiếng Việt. Tiếng Việt cũng có cái khó riêng. Model nhận biết người nói đã dứt lời hay chưa đạt 94% với tiếng Anh mà chỉ 79% với tiếng Việt. Còn chữ như "500K" thì phải viết lại thành lời trước, nếu không AI sẽ đọc sai.
+Katalon làm công cụ kiểm thử phần mềm. Họ gọi các model của OpenAI, Claude và Amazon Nova qua một cổng chung là Amazon Bedrock, và dùng thêm AgentCore Runtime.
 
-#### 2. AWS Resource Access Manager
+#### 2. Building software like never before with agentic AI
 
-Phần của anh Long Huỳnh nói về AWS Resource Access Manager (RAM). Dịch vụ này cho phép các tài khoản trong cùng một AWS Organization dùng chung tài nguyên. Anh lấy ví dụ một tài khoản chuyên quản lý mạng: tài khoản này tạo subnet hoặc transit gateway rồi chia sẻ ra, các tài khoản khác dùng luôn mà khỏi dựng lại. Công ty đỡ tốn tiền và chỉ phải quản lý mạng ở một chỗ. RAM không tính thêm phí, và có thể chia sẻ cho cả một OU mà không cần nhập từng account ID.
+Diễn giả nhắc lại ba năm gần đây: năm 2024 AI chủ yếu gợi ý từng dòng code, đến 2025 thì agent nhận được cả một việc như thêm endpoint, viết unit test hay cập nhật tài liệu. Dùng trong nhóm thì cần một quy trình chung, và quy trình được giới thiệu là AI-DLC (AI-Driven Development Lifecycle).
 
-![Tài khoản quản lý mạng chia sẻ subnet cho tài khoản A và B qua AWS RAM](/images/4-Event/event1-ram-shared-vpc.jpg)
+Con người và AI cùng viết bản mô tả yêu cầu trước. Bản này được coi như một hợp đồng về cách phần mềm phải chạy, code và test đều làm theo nó. Test cũng viết khác đi với property-based testing. Ví dụ đầu vào là một số thực từ 0 đến 5, mình chỉ cần khai báo khoảng đó, công cụ tự sinh nhiều giá trị ngẫu nhiên để thử.
 
-*Tài khoản quản lý mạng chia sẻ subnet cho tài khoản A và B qua AWS RAM*
+#### 3. Adopt Agentic AI Without Losing Control
 
-Anh cũng nhắc lại quan hệ giữa IAM policy và SCP. IAM policy cấp quyền cho từng người dùng và role, còn SCP là mức trần của cả tài khoản, nên IAM policy có cấp rộng đến đâu cũng không vượt qua được. Một chi tiết dễ nhầm là tên AZ: cùng một tên nhưng ở hai tài khoản có thể là hai nơi khác nhau, vì vậy khi chia sẻ subnet phải nhìn vào AZ ID.
+Phần của G-AsiaPacific nói về chuyện công ty đã mua công cụ AI cho nhân viên nhưng không biết họ dùng ra sao. Nhân viên chép dữ liệu nội bộ sang AI thì có thể lộ thông tin. Bộ phận IT thì không biết token tốn vào đâu. Tuan Vo ví việc đó như đưa xe cho mọi người, mỗi người lái một kiểu.
 
-#### 3. AWS Pentest with AWS Continuum / Security Agent
+Cách làm được đề xuất là theo dõi trước, đặt giới hạn sau, rồi mới chuẩn hóa quy trình. Hai công cụ được giới thiệu là Amazon Quick cho khối nghiệp vụ và Kiro cho kỹ sư. Cả hai đều có số liệu sử dụng và xem lại được prompt. Về quy trình, Tuan Vo khuyên dự án nhỏ làm một mình thì dùng spec-driven development cho gọn, còn AI-DLC hợp với nhóm nhiều người.
 
-Theo slide của anh Thịnh Nguyễn, một đợt pentest thủ công mất vài tuần, còn thuê bên ngoài thì tốn khoảng 5.000-20.000 USD mỗi lần. Vì vậy anh giới thiệu cách kiểm tra bảo mật sớm hơn bằng AWS Security Agent. Agent này xem được bản thiết kế, review code Terraform và để lại nhận xét ngay trên pull request ở GitHub hoặc GitLab. Đến khi ứng dụng lên môi trường SIT/UAT, nó đóng vai một người dùng thật để pentest.
+![Lộ trình ba giai đoạn: đánh giá 2-4 tuần, chuyển đổi 1-3 tháng, rồi mở rộng](/images/4-Event/event1-roadmap.jpg)
 
-![Slide về review bảo mật ngay trên pull request](/images/4-Event/event1-code-security-review.jpg)
+*Lộ trình ba giai đoạn: đánh giá 2-4 tuần, chuyển đổi 1-3 tháng, rồi mở rộng*
 
-*Slide về review bảo mật ngay trên pull request*
+#### 4. From Sprints to AI-Native Delivery: TCBS' Transformation of SDLC
 
-Security Agent không qua được MFA, sinh trắc học hay mTLS. Nó cũng khó tìm ra lỗi logic nghiệp vụ nếu không được cung cấp đủ ngữ cảnh.
+TCBS là công ty chứng khoán. Theo [thông cáo báo chí cùng ngày](https://press.aboutamazon.com/aws/2026/9/tcbs-goes-all-in-with-kiro-amazon-web-services-agentic-coding-environment), hơn 460 nhân viên của họ đang dùng Kiro, thời gian từ lúc lên kế hoạch đến lúc phát hành giảm gần 25%.
 
-Security Agent hiện nằm trong AWS Continuum, dịch vụ ra mắt tháng 6/2026. [Tài liệu của AWS](https://docs.aws.amazon.com/securityagent/latest/userguide/cicd-pentest.html) hướng dẫn đặt bước pentest vào pipeline CI/CD ngay sau khi deploy. Mình chọn trước một mức nghiêm trọng, agent tìm thấy lỗi từ mức đó trở lên thì bản phát hành bị chặn.
+Slide đi qua ví dụ đăng ký mua cổ phiếu IPO trên TCInvest. User story được chia thành các task nhỏ. Task tính số tiền dự kiến ghi rõ mục tiêu, phần không được đụng tới như thanh toán và phân bổ, cách kiểm tra, và khi nào phải dừng. Nếu giá IPO hay mức phí không rõ thì agent dừng lại, không được tự đổi.
 
-#### 4. Amazon Bedrock AgentCore
+Kiến thức của nhóm thường nằm rải rác trên Confluence, trong repo hoặc trong đầu từng người. Họ gom lại thành một gói đi kèm task để agent làm đúng cách của nhóm. Code viết xong phải qua build, unit test (mức 80% coverage), test tự động, kiểm tra chất lượng và quét bảo mật. Hỏng ở bước nào thì kết quả trả về cho agent tự sửa và chạy lại. Đến lượt người review thì chỉ còn xem logic nghiệp vụ, thiết kế và rủi ro.
 
-AgentCore có rất nhiều thành phần, anh Xuân An chọn hai thành phần để nói kỹ là Runtime và Memory.
+![Code phải qua các bước kiểm tra tự động rồi mới đến người review](/images/4-Event/event1-tcbs-gates.jpg)
 
-Runtime là nơi chạy agent. Mỗi phiên trò chuyện có một microVM riêng, [hết phiên thì microVM bị xóa](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html), nên dữ liệu của người này không lẫn sang người kia. Theo [bảng giá](https://aws.amazon.com/bedrock/agentcore/pricing/), lúc agent ngồi chờ I/O thì không bị tính tiền CPU. Anh Xuân An nói các microVM này chạy trên EC2 Spot, loại instance rẻ nhưng có thể bị thu hồi. Chi tiết này em ghi theo lời anh, tài liệu của AWS không nhắc đến.
+*Code phải qua các bước kiểm tra tự động rồi mới đến người review*
 
-![Mỗi session_id được đưa vào một microVM riêng, có ổ đĩa và bộ nhớ riêng](/images/4-Event/event1-agentcore-microvm.jpg)
+#### 5. Giám sát ứng dụng AI, phần của Datadog
 
-*Mỗi session_id được đưa vào một microVM riêng, có ổ đĩa và bộ nhớ riêng*
+Hải Bằng kể câu chuyện một chatbot tên Bruce. Làm xong trong một cuối tuần, sếp thấy hay nên cho lên production luôn. Các chỉ số đều đẹp: một nửa số request trả lời dưới 1 giây, không có lỗi, CPU ổn định. Vậy mà người dùng vẫn bực, và câu họ gõ nhiều nhất là xin được nói chuyện với người thật.
 
-Muốn đưa agent lên Runtime thì đóng gói code thành Docker image rồi đẩy lên ECR, hoặc nén thành file zip rồi đẩy lên S3. Anh có demo bước này nhưng không tạo được runtime vì tài khoản bị giới hạn. Anh nói tài khoản mới hoặc ít dùng hay bị như vậy, phải gửi yêu cầu cho AWS để được mở thêm.
+Bốn chỉ số quen thuộc (latency, errors, traffic, saturation) vẫn phải có, nhưng chúng chỉ cho biết hệ thống đang chạy. Với AI cần đo thêm ba thứ là chi phí, an toàn và chất lượng câu trả lời.
 
-Về Memory, short-term memory giữ nguyên văn cuộc trò chuyện đang diễn ra. Long-term memory chạy phía sau, lọc ra những điều đáng nhớ như sở thích của người dùng để lần sau dùng lại. Anh lấy ví dụ một agent điều phối giao việc cho hai agent khác, một đặt vé máy bay và một đặt khách sạn. Mỗi agent có một nhánh memory riêng nên không bị lẫn chuyện của nhau.
+Chi phí dễ phình mà không ai để ý. Tăng context từ 4k lên 32k token thì tiền cũng tăng khoảng 8 lần. Đổi sang model xịn hơn hoặc quên cache những câu hỏi trùng nhau cũng vậy, và Hải Bằng khuyên làm cache trước vì giảm tiền nhanh nhất. Về an toàn thì có prompt injection, jailbreak, lộ thông tin cá nhân. Về chất lượng, một câu trả lời sai vẫn có thể trả về mã 200, nên cần dùng một LLM khác để chấm.
 
-Cuối phần này anh kể hồi năm ba anh chưa biết gì về Cloud và cũng chưa biết mình sẽ theo mảng nào. Anh khuyên tụi em chịu khó tự học, vì những gì học ở trường chỉ là một phần rất nhỏ, và nên tìm đến AWS Student Builder Group ở trường để có người học cùng.
+![Các rủi ro bảo mật của ứng dụng GenAI](/images/4-Event/event1-genai-threats.jpg)
 
-#### 5. Kiro Crew
+*Các rủi ro bảo mật của ứng dụng GenAI*
 
-Đây là phần em thích nhất. Kiro Crew là công cụ mã nguồn mở AWS ra mắt tháng 8/2026, dùng để chạy AI Agent 24/7 trên máy chủ của mình. Mình tắt máy đi ngủ thì [bot và các tác vụ đã hẹn giờ vẫn chạy](https://kiro.dev/docs/crew/running-24-7/).
+#### 6. Tackling Anti-patterns with AI-Driven Development Lifecycle (AI-DLC)
 
-Anh Khoa Kiều và anh Nghị Danh cùng trình bày phần này. Anh Nghị chủ yếu nói về chuyện làm sao để yên tâm giao việc cho agent. Agent được tự viết file, nhưng trước khi deploy CloudFormation thì phải dừng lại chờ người duyệt. Lệnh xóa bị chặn từ tầng công cụ, secret thì bị che đi. Khi làm sai, nó ghi lại vào memory hoặc lưu thành skill để lần sau không lặp lại.
+Phần này nói về những thói quen dùng AI hay gây hỏng việc.
 
-![Các lớp kiểm tra một yêu cầu phải đi qua trước khi tool được chạy](/images/4-Event/event1-kiro-crew-guardrails.jpg)
+Đầu tiên là giao một việc quá lớn rồi ngồi chờ. Nên chia nhỏ đến từng hàm, từng file, từng luồng để việc nào cũng chắc làm được. Với hệ thống cũ đã có nhiều code, đừng đưa cả codebase vào một lần, hãy dựng phần mô tả hệ thống trước rồi mới sửa.
 
-*Các lớp kiểm tra một yêu cầu phải đi qua trước khi tool được chạy*
+Vibe coding không bị chê hoàn toàn. Việc đơn giản và đủ ngữ cảnh thì làm vậy cho nhanh, còn việc phức tạp thì dễ gặp cảnh hỏng mà không biết sửa từ đâu. Diễn giả nói nên hiểu code AI viết ra đến mức dám nhận đó là code của mình.
 
-Phần hỏi đáp cuối giờ xoay quanh chuyện ngữ cảnh bị đầy. Khi ngữ cảnh lên đến khoảng 70-90%, Auto Compact sẽ tóm tắt phần cũ lại. Muốn biết token đang tốn vào đâu thì xem Break down context. Memory cũ cũng phải dọn, để lâu agent hay lôi chuyện cũ ra và tốn thêm tiền.
+#### 7. Supercharging AI Coding with MCP Servers and Your Knowledge Servers
+
+Lại Trung Hiếu ví AI như một tài xế mình vừa gọi. Đường đi trông lạ thì mình bắt đầu lo. AI viết code cũng vậy, nó không biết quy định và hệ thống của công ty mình.
+
+MCP là chuẩn chung để AI gọi công cụ và lấy dữ liệu. AWS đã có MCP server riêng, và [Agent Toolkit for AWS](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/what-is-agent-toolkit.html) gói thêm plugin, skill và rules file. Đi kèm là chuyện quyền hạn. IAM có condition key để phân biệt lệnh do agent gọi với lệnh do người gọi, nên có thể cấm riêng agent xóa database. Lệnh gọi API được ghi vào CloudTrail.
+
+![Bốn phần của Agent Toolkit for AWS](/images/4-Event/event1-agent-toolkit.jpg)
+
+*Bốn phần của Agent Toolkit for AWS*
+
+Trong demo, Kiro được hỏi cách làm một chatbot trả lời từ tài liệu. Nó đưa ra ba phương án kèm chi phí ước tính: bản thử nghiệm, bản cỡ vừa và bản production.
+
+Phần cuối nói về cách tự làm MCP server cho tài liệu nội bộ. Tài liệu để trên S3, đưa vào Bedrock Knowledge Bases rồi nối với Kiro. Phiên làm việc càng dài thì AI càng hay quên, nên thông tin quan trọng để ở ngoài, cần phần nào thì lấy phần đó. Lời khuyên của diễn giả là đừng cố làm thật nhiều agent, nên đầu tư vào MCP server cho tốt.
+
+#### 8. From Symptom to Source: AI-Driven Root Cause Analysis in Minutes
+
+GoTyme là ngân hàng số có hơn 22 triệu khách hàng ở Nam Phi, Philippines, Indonesia và Hồng Kông. Một lần đăng nhập đi qua CDN, API gateway, mạng dùng chung rồi đến các microservice và cả hệ thống của bên thứ ba. Khi có sự cố, lỗi có thể nằm ở bất kỳ lớp nào, mà không có ai quản hết các lớp đó.
+
+![Kiến trúc hạ tầng của GoTyme, nhìn từ trái sang phải theo đường đi của một request](/images/4-Event/event1-gotyme.jpg)
+
+*Kiến trúc hạ tầng của GoTyme, nhìn từ trái sang phải theo đường đi của một request*
+
+Họ nối AWS DevOps Agent với Datadog, log, trace và sơ đồ mạng. Có cảnh báo là agent tự điều tra nhiều nguồn cùng lúc, đưa ra nguyên nhân kèm bằng chứng và cách khắc phục. Theo [thông cáo của Amazon](https://press.aboutamazon.com/aws/2026/9/gotyme-cuts-customer-disruption-time-by-reducing-incident-diagnosis-3-5-times-faster-with-ai-powered-operations-solution-built-on-amazon-web-services), thời gian tìm ra nguyên nhân giảm từ 34,5 phút xuống 10 phút, tính theo trung vị trên các sự cố mẫu trong 6 tháng. Kỹ sư vẫn phải xem và duyệt rồi mới được sửa hệ thống.
 
 ### Những điều em ghi lại sau buổi này
 
-Nghe các anh nói chuyện, em mới thấy kiến thức ngoài thực tế rộng hơn mình biết nhiều. Một tổng đài AI nói được tiếng Việt rồi vẫn còn phải lo từng phần mười giây độ trễ, hay một agent làm được việc rồi vẫn phải tính xem nó được phép xóa cái gì.
+Các công ty trong ngày hôm đó làm việc khác nhau nhưng đều giữ một bước cho con người. Ở TCBS là người review cuối pipeline, ở GoTyme là kỹ sư duyệt cách khắc phục. Phần MCP thì chặn luôn từ IAM, agent có muốn xóa cũng không xóa được.
 
-Em cũng thấy mình cần tự tin giao lưu và chủ động làm quen hơn ở những buổi như vậy. Em cảm ơn các anh speaker và ban tổ chức đã dành thời gian cho sinh viên tụi em.
+Điểm chung thứ hai là ngữ cảnh. TCBS gói tài liệu theo từng task, GoTyme đưa sơ đồ mạng cho agent, phần của Lại Trung Hiếu thì đưa tài liệu vào knowledge base. AgentCore em gặp lại ở cả hai buổi meetup [tháng 10](../4.3-event3/) và [tháng 11](../4.4-event4/).
 
-![Em tại buổi meet up ngày 24/10/2026](/images/4-Event/event1-selfie.jpg)
+![Em tại điểm xem trực tiếp AWS Cloud and AI Day Hanoi ngày 29/09/2026](/images/4-Event/event1-selfie.jpg)
 
-*Em tại buổi meet up ngày 24/10/2026*
+*Em tại điểm xem trực tiếp AWS Cloud and AI Day Hanoi ngày 29/09/2026*

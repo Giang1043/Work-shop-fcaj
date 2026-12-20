@@ -1,57 +1,52 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+Period: 9 - 15 November 2026
 
-### Week 6 Objectives:
+### Week 6 objectives
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+Read more about Lambda and DynamoDB, install the command line tools and draft a workshop for the weather app.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Work completed this week
 
+| Day | Task | Start date | End date | References |
+| :--: | :-- | :--: | :--: | :-- |
+| Mon - Sun | **AWS Lambda**<br>Read the AWS Lambda documentation and took notes on its three ways of running code. | 09/11/2026 | 15/11/2026 | [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) |
+| Mon - Sun | **Amazon DynamoDB**<br>Read about tables, keys and queries. | 09/11/2026 | 15/11/2026 | [Lab 60](https://000060.awsfcaj.com) |
+| Mon - Sun | **AWS CLI**<br>Installed the AWS CLI and connected it to VS Code. | 09/11/2026 | 15/11/2026 | [Lab 11](https://000011.awsfcaj.com)<br>[AWS Toolkit for VS Code](https://000087.awsfcaj.com) |
+| Tue | **Supporting tools**<br>Installed Agent Toolkit for AWS and its Lambda web functions guide for the AI assistant in VS Code. | 10/11/2026 | 10/11/2026 | [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) |
+| Mon - Sun | **Weather workshop draft**<br>Wrote the overview, the preparation steps and the backend stage (with AI assistance). | 09/11/2026 | 15/11/2026 | [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) |
+| Sat | **Event 4**<br>Attended the second First Cloud AI Journey meetup. | 14/11/2026 | 14/11/2026 | [Event 4](../../4-eventparticipated/4.4-event4/) |
 
-### Week 6 Achievements:
+### Week 6 outcomes
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+I installed the AWS CLI, connected it to VS Code and drafted the overview, the preparation steps and the backend stage of the weather app. The interface, the map and continuous location tracking are not written. The official workshop is Retail Store, done with Luân, so this draft is not part of the Workshop section.
 
-* Successfully created and configured an AWS Free Tier account.
+My notes on the meetup are on the [Event 4](../../4-eventparticipated/4.4-event4/) page.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+### Main lessons
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
+#### Three ways to run code on Lambda
 
-* Used AWS CLI to perform basic operations such as:
+Event Functions run on an event or an API call, one separate run per call. Web Functions run a Node.js web application as an HTTP server without an adapter. MicroVMs are isolated environments for each user or job and last up to 8 hours.
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
+#### DynamoDB
 
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+The table in the draft uses `userId` as the partition key and `timestamp` as the sort key. Items of one user are stored together in time order, so the latest history can be read with a Query and no full table scan. The `expireAt` field is for TTL, which lets DynamoDB delete items after 30 days. On-demand mode charges by reads and writes and fits a table whose load is not known yet.
+
+Retail Store uses DynamoDB for carts. Its `Items` table also has the `idx_global_customerId` index to find a cart by customer ID. The group used this index to check the test order in [section 5.7](../../5-workshop/5.7-verify/).
+
+#### API keys and permissions
+
+The draft keeps the OpenWeatherMap key in Secrets Manager and Lambda reads it at run time, so the key is not in the code. Retail Store also keeps its database credentials in Secrets Manager.
+
+The Lambda role in the draft uses `AmazonDynamoDBFullAccess` and `SecretsManagerReadWrite`. Both are broader than needed. The function that stores the weather only needs `PutItem` on one table and read access to one secret. The function that reads the history only needs `Query`. If I continue this draft, I should fix that first.
+
+#### AWS CLI
+
+`aws configure` stores the access key, the default Region and the output format. After that, `aws sts get-caller-identity` shows which account is in use. I used this command again in week 11, when I had opened the wrong lab environment.

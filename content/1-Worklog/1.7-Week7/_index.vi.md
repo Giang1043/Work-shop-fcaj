@@ -1,59 +1,42 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 16/11/2026 - 22/11/2026
 
-### Mục tiêu tuần 7:
+### Mục tiêu tuần 7
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Nhóm chọn cấu hình cụm Amazon EKS cho dự án Retail Store.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **Cụm EKS**<br>Nhóm xem phần nào của cụm do AWS quản lý, phần nào phải tự cấu hình. | 16/11/2026 | 22/11/2026 | [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)<br>[Lab 126](https://000126.awsfcaj.com) |
+| 2 - CN | **Nhóm máy EC2**<br>Nhóm so sánh chạy toàn bộ bằng On-Demand với kết hợp On-Demand và Spot. | 16/11/2026 | 22/11/2026 | [Managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html) |
+| 2 - CN | **Chỗ cho Pod**<br>Nhóm tính chỗ cho Pod trên mỗi node, gồm cả Pod hệ thống. | 16/11/2026 | 22/11/2026 | [Chọn loại máy cho EKS](https://docs.aws.amazon.com/eks/latest/userguide/choosing-instance-type.html) |
+| 2 - CN | **Quyền của ứng dụng**<br>Nhóm tìm hiểu cách cấp quyền AWS cho ứng dụng qua ServiceAccount. | 16/11/2026 | 22/11/2026 | [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) |
 
-### Kết quả đạt được tuần 7:
+### Kết quả đạt được tuần 7
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+Nhóm chọn kết hợp On-Demand và Spot, đặt worker node trong subnet private và dùng EKS Pod Identity để cấp quyền. Cấu hình này được ghi ở mục 3 của [Proposal](../../2-proposal/).
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kiến thức và kinh nghiệm chính
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+#### Các đối tượng Kubernetes trong workshop
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+- Image là gói chứa ứng dụng, container là bản đang chạy của image. Retail Store dùng image có sẵn trên Amazon ECR Public.
+- Pod chạy container. Deployment giữ đủ số Pod đã khai báo và tạo Pod mới khi Pod cũ mất.
+- Service giữ một tên cố định cho nhóm Pod. UI gọi `http://catalog`, nên IP của Pod Catalog có đổi thì UI không phải sửa.
+- Ingress khai báo đường vào từ bên ngoài. AWS Load Balancer Controller đọc Ingress rồi tạo ALB.
+- Readiness probe cho biết Pod đã nhận yêu cầu được chưa. Pod đang chạy mà chưa sẵn sàng thì chưa được nhận lưu lượng.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+#### Cụm và node
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+AWS quản lý control plane. Phần còn lại là việc của nhóm: node, add-on, quyền và mạng. Máy Spot rẻ hơn nhưng AWS có thể thu hồi và chỉ báo trước hai phút, vì thế cụm giữ một máy On-Demand.
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+Mỗi loại máy có giới hạn số Pod theo số card mạng và số địa chỉ IP, ví dụ `t3.small` chạy tối đa 11 Pod. Pod hệ thống cũng chiếm chỗ. Ở lần chạy ngày 20/12, 30 Pod hệ thống và 5 Pod ứng dụng dùng hết 35 chỗ của cụm, nên nhóm chưa thử được việc cập nhật UI trong lúc chạy.

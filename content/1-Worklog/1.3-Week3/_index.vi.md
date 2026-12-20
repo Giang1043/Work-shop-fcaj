@@ -1,59 +1,59 @@
 ---
 title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 19/10/2026 - 25/10/2026
 
-### Mục tiêu tuần 3:
+### Mục tiêu tuần 3
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Tự tạo một mạng trên AWS, hiểu cấu tạo của máy ảo EC2 và cách cấp quyền cho ứng dụng chạy trên máy đó.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 6 | **Lab VPC**<br>Tạo VPC `fcaj-01` dải `10.10.0.0/24` ở Singapore, bốn subnet `/28`, Internet Gateway và route table cho hai subnet public. | 23/10/2026 | 23/10/2026 | [Lab 3](https://000003.awsfcaj.com/vi/) |
+| 2 - CN | **Kết nối vào EC2**<br>Tạo máy ảo trong VPC, lưu key pair, dùng Remote - SSH của VS Code để kết nối và thử ping. | 19/10/2026 | 25/10/2026 | [Lab 3](https://000003.awsfcaj.com/vi/4-createec2server/)<br>[Remote - SSH](https://code.visualstudio.com/docs/remote/ssh) |
+| 2 - CN | **Máy ảo EC2**<br>Xem lab Compute Essentials with Amazon EC2 và ghi chép về cấu tạo của một EC2 instance. | 19/10/2026 | 25/10/2026 | [Lab 4](https://000004.awsfcaj.com/vi/) |
+| 2 - CN | **IAM Role cho EC2**<br>Tìm hiểu lab Instance Profiling with IAM Roles for EC2. | 19/10/2026 | 25/10/2026 | [Lab 48](https://000048.awsfcaj.com/vi/) |
+| 7 | **Event 3**<br>Tham dự First Cloud AI Journey meetup ở tòa nhà Bitexco. | 24/10/2026 | 24/10/2026 | [Event 3](../../4-eventparticipated/4.3-event3/) |
 
-### Kết quả đạt được tuần 3:
+![Gắn hai subnet public vào route table](/images/1-Worklog/week3-subnets.png)
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+*Bốn subnet trong lab. Em gắn hai subnet public vào route table có đường ra Internet Gateway.*
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kết quả đạt được tuần 3
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+Em tạo được một VPC có hai subnet public và hai subnet private. Nội dung buổi meetup em ghi ở trang [Event 3](../../4-eventparticipated/4.3-event3/).
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+### Kiến thức và kinh nghiệm chính
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+#### CIDR và subnet
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
+Số sau dấu gạch chéo là số bit dành cho phần mạng. `/24` còn 32 - 24 = 8 bit cho địa chỉ, tức 256 địa chỉ, ví dụ từ `10.10.0.0` đến `10.10.0.255`. Mỗi lần tăng thêm 1 thì số địa chỉ giảm một nửa.
 
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
+Trước khi có CIDR, địa chỉ được cấp theo lớp. Lớp C có 256 địa chỉ, lớp B có 65.536. Nơi nào cần khoảng 300 địa chỉ phải lấy cả một lớp B và bỏ phí hơn 65.000 địa chỉ.
 
+Subnet nhỏ nhất trong VPC là `/28`, có 16 địa chỉ. AWS giữ lại bốn địa chỉ đầu và một địa chỉ cuối nên còn 11 địa chỉ dùng được. Dải của subnet phải nằm trong dải của VPC và không trùng nhau. VPC của em là `10.10.0.0/24` nên `10.10.0.16/28` hợp lệ, còn `10.10.1.0/28` thì không.
 
+#### Public và private
+
+Subnet là public khi route table của nó có đường `0.0.0.0/0` đến Internet Gateway. Đặt tên `public-subnet-1` chưa làm nó thành public, phải gắn nó vào đúng route table. Tài nguyên trong subnet private ra Internet qua NAT Gateway.
+
+Trong lab em chọn `ap-southeast-1a` cho các subnet. Cách này đủ để học nhưng cả VPC phụ thuộc vào một Availability Zone. Retail Store trải subnet trên ba Availability Zone, dự án Route 53 dùng hai.
+
+#### EC2
+
+- EC2 chạy trên máy chủ vật lý của AWS, ở giữa có lớp hypervisor chia phần cứng cho từng máy ảo.
+- AMI là khuôn mẫu để tạo máy, chứa hệ điều hành và ổ gốc. Một AMI tạo được nhiều máy giống nhau.
+- Placement option cho chọn đặt máy gần nhau để giảm độ trễ, hoặc tách xa để một phần cứng hỏng không kéo theo nhiều máy.
+- Snapshot đầu tiên lưu toàn bộ dữ liệu, các lần sau chỉ lưu phần thay đổi.
+- Public key nằm trên máy ảo, private key do mình giữ. Mất private key thì không SSH vào bằng cặp khóa đó được nữa.
+
+#### IAM Role và access key
+
+Lab 48 cho ứng dụng tải tệp lên S3 theo hai cách: ghi access key vào mã, rồi đổi sang IAM Role gắn vào EC2. Access key nằm trong mã dễ bị lộ khi đẩy lên GitHub. Với IAM Role, ứng dụng nhận thông tin xác thực tạm thời. EKS Pod Identity trong Retail Store dùng cùng ý tưởng này nhưng cấp quyền cho từng ServiceAccount, nên các Pod trên cùng một máy có quyền khác nhau.

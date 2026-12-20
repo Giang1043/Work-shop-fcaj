@@ -1,59 +1,36 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+Thời gian: 26/10/2026 - 01/11/2026
 
-### Mục tiêu tuần 4:
+### Mục tiêu tuần 4
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+Học phần machine learning cơ bản và tìm đề tài cho workshop.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--: | :-- | :--: | :--: | :-- |
+| 2 - CN | **Machine learning cơ bản**<br>Học khóa machine learning cơ bản thuộc AWS Foundations trên AWS Skill Builder. | 26/10/2026 | 01/11/2026 | [AWS Skill Builder](https://skillbuilder.aws/) |
+| 2 - CN | **Cách làm workshop**<br>Tìm hiểu template và các phần cần có của một workshop. | 26/10/2026 | 01/11/2026 | [Cloud Journey](https://cloudjourney.awsfcaj.com/) |
+| 2 - CN | **Ý tưởng workshop**<br>Ghi lại các đề tài có thể làm và dịch vụ AWS đi kèm. | 26/10/2026 | 01/11/2026 | [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/what-is.html) |
 
-### Kết quả đạt được tuần 4:
+### Kết quả đạt được tuần 4
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+Em ghi ra vài hướng: website bán vé, đọc biển số xe bằng AI, chuyển văn bản thành giọng nói, che dữ liệu nhạy cảm khi chụp màn hình và ứng dụng theo dõi thời tiết dọc đường đi bằng xe máy hoặc metro. Em chọn ứng dụng thời tiết để viết nháp tiếp.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+### Kiến thức và kinh nghiệm chính
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+#### Machine learning
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
+Ví dụ trong khóa học là gợi ý sản phẩm. Nếu viết luật cứng kiểu "mua X thì gợi ý Y", hệ thống coi mọi khách như nhau, còn luật càng chi tiết thì càng chạy chậm. Machine learning tìm quy luật từ dữ liệu mua hàng cũ để tạo model, rồi dùng model đó cho khách mới.
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
+- Học có giám sát dùng dữ liệu đã có đáp án. Bài toán phân loại trả về một nhãn, có thể là hai lựa chọn hoặc nhiều lựa chọn. Bài toán hồi quy trả về một con số.
+- Học không giám sát dùng dữ liệu không có nhãn để tự tìm cấu trúc, ví dụ phát hiện điểm bất thường.
+- Học tăng cường cho agent thử và sai, làm đúng thì được thưởng, làm sai thì bị phạt.
 

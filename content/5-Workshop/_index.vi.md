@@ -1,33 +1,33 @@
 ---
 title: "Workshop"
-date: 2024-01-01
+date: 2026-12-20T00:00:00+07:00
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+## Triển khai ứng dụng theo kiến trúc microservices trên Amazon EKS
 
+Workshop này do Cao Cự Giang và Võ Đàm Thành Luân làm chung, dựa trên [Proposal](../2-proposal/) của nhóm. Bạn sẽ dùng Terraform để tạo hạ tầng AWS, đưa năm dịch vụ của Retail Store lên Amazon EKS rồi đặt một đơn thử để xem các dịch vụ có nối được với nhau không. Bạn cần biết dùng Terminal và có quyền tạo tài nguyên trong một tài khoản AWS thực hành.
 
-# Đảm bảo truy cập Hybrid an toàn đến S3 bằng cách sử dụng VPC endpoint
+| Phần | Việc cần hoàn thành |
+| --- | --- |
+| [5.1: Tổng quan](5.1-overview/) | Xác định đường đi của yêu cầu và năm dịch vụ. |
+| [5.2: Chuẩn bị](5.2-setup/) | Xác nhận tài khoản, công cụ và dự toán buổi học. |
+| [5.3: S3 và VPC](5.3-network/) | Tách bốn state và kiểm tra route cho các subnet. |
+| [5.4: EKS](5.4-eks/) | Kết nối đúng cụm và đếm chỗ cho Pod. |
+| [5.5: Dữ liệu](5.5-data/) | Liên kết cơ sở dữ liệu, cache, bảng và hàng đợi. |
+| [5.6: Ứng dụng](5.6-app/) | Đưa năm ứng dụng lên cụm và kiểm tra ALB. |
+| [5.7: Kiểm thử](5.7-verify/) | Đối chiếu một đơn thử qua Orders và giỏ hàng. |
+| [5.8: Dọn lab](5.8-cleanup/) | Giải phóng tài nguyên theo thứ tự phụ thuộc. |
 
-#### Tổng quan
+Nên đọc phần 5.8 trước khi tạo tài nguyên, vì EKS, NAT, ALB, EC2 và các kho dữ liệu đều tính phí. Nếu chỉ muốn xem kết quả nhóm đã có, đọc phần 5.7. Cửa hàng chạy bằng HTTP nên chỉ nhập dữ liệu giả.
 
-**AWS PrivateLink** cung cấp kết nối riêng tư đến các dịch vụ aws từ VPCs hoặc trung tâm dữ liệu (on-premise) mà không làm lộ lưu lượng truy cập ra ngoài public internet.
+![Trang chủ Retail Store](/images/5-Workshop/retail-store/home.png)
 
-Trong bài lab này, chúng ta sẽ học cách tạo, cấu hình, và kiểm tra VPC endpoints để cho phép workload của bạn tiếp cận các dịch vụ AWS mà không cần đi qua Internet công cộng.
+*Trang chủ chụp trong lần kiểm tra ngày 20/12/2026. Sản phẩm Aqua Ace GT được dùng cho đơn thử ở phần 5.7.*
 
-Chúng ta sẽ tạo hai loại endpoints để truy cập đến Amazon S3: gateway vpc endpoint và interface vpc endpoint. Hai loại vpc endpoints này mang đến nhiều lợi ích tùy thuộc vào việc bạn truy cập đến S3 từ môi trường cloud hay từ trung tâm dữ liệu (on-premise).
-+ **Gateway** - Tạo gateway endpoint để gửi lưu lượng đến Amazon S3 hoặc DynamoDB using private IP addresses. Bạn điều hướng lưu lượng từ VPC của bạn đến gateway endpoint bằng các bảng định tuyến (route tables)
-+ **Interface** - Tạo interface endpoint để gửi lưu lượng đến các dịch vụ điểm cuối (endpoints) sử dụng Network Load Balancer để phân phối lưu lượng. Lưu lượng dành cho dịch vụ điểm cuối được resolved bằng DNS.
+#### Tài liệu tham khảo
 
-#### Nội dung
-
-1. [Tổng quan về workshop](5.1-Workshop-overview/)
-2. [Chuẩn bị](5.2-Prerequiste/)
-3. [Truy cập đến S3 từ VPC](5.3-S3-vpc/)
-4. [Truy cập đến S3 từ TTDL On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (làm thêm)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên](5.6-Cleanup/)
+- [Retail Store Sample App](https://github.com/aws-containers/retail-store-sample-app), ứng dụng mẫu của AWS.
+- [Ultimate DevOps Real-World Project Implementation AWS Cloud](https://ifg.udemy.com/course/aws-eks-kubernetes-karpenter-devops-production/), khóa học trên Udemy mà nhóm tham khảo bài mẫu Terraform.
