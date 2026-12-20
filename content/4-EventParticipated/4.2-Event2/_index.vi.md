@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# Meet up First Cloud AI Journey: Đưa AI từ prototype lên production (14/11/2026)
+# First Cloud AI Journey meetup (14/11/2026)
 
 Buổi meet up diễn ra từ 9 giờ đến 12 giờ sáng thứ Bảy tại tầng 26, Bitexco Financial Tower, gồm 3 phần nối tiếp nhau. Phần đầu giải thích vì sao một bản thử nghiệm chạy tốt vẫn chưa dùng được trong doanh nghiệp, phần hai giới thiệu Amazon Bedrock AgentCore, phần cuối ghép lại thành một ứng dụng cụ thể. Em tham gia với vai trò người tham dự.
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# First Cloud AI Journey meetup: Taking AI from prototype to production (November 14, 2026)
+# First Cloud AI Journey meetup (November 14, 2026)
 
 The meetup ran from 9 a.m. to 12 p.m. on a Saturday, on the 26th floor of Bitexco Financial Tower and had three connected sessions. The first explained why a prototype that works well still isn't ready for a company to use, the second introduced Amazon Bedrock AgentCore, and the third put everything into a concrete application. I joined as an attendee.
 

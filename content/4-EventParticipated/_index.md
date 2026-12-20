@@ -20,7 +20,7 @@ During my internship I attended two First Cloud AI Journey meetups. Both were ab
 &emsp;**Topics:** Vietnamese voice AI, AWS Resource Access Manager, pentesting with AWS Security Agent, Amazon Bedrock AgentCore and Kiro Crew
 
 ### [Event 2](4.2-event2/)
-&emsp;**Event name:** First Cloud AI Journey meetup: Taking AI from prototype to production
+&emsp;**Event name:** First Cloud AI Journey meetup
 
 &emsp;**Date and time:** 09:00 - 12:00, Saturday, November 14, 2026
 

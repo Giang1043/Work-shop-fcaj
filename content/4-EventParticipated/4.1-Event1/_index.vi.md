@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Meet up First Cloud AI Journey (24/10/2026)
+# First Cloud AI Journey meetup (24/10/2026)
 
 Buổi meet up diễn ra từ 9 giờ đến 12 giờ sáng thứ Bảy tại tầng 26, Bitexco Financial Tower. Trong ba tiếng có 5 phần trình bày về Cloud và AI Agent, phần lớn do các anh đang làm ở doanh nghiệp chia sẻ. Em tham gia với vai trò người tham dự.
 
