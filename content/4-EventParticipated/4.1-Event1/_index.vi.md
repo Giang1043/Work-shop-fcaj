@@ -1,125 +1,90 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-10-24
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Meet up First Cloud AI Journey (24/10/2026)
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+Buổi meet up diễn ra từ 9 giờ đến 12 giờ sáng thứ Bảy tại tầng 26, Bitexco Financial Tower. Trong ba tiếng có 5 phần trình bày về Cloud và AI Agent, phần lớn do các anh đang làm ở doanh nghiệp chia sẻ. Em tham gia với vai trò người tham dự.
 
-### Mục Đích Của Sự Kiện
+### Diễn giả
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Anh Kiệt Trần, Revve AI
+- Anh Long Huỳnh, Styl Solution
+- Anh Thịnh Nguyễn, Styl Solution
+- Anh Xuân An, Leader AWS Student Builder Group HCMUTE
+- Anh Khoa Kiều, Tech Lead tại ACB
+- Anh Nghị Danh, AI Engineer tại Renova Cloud, AWS Community Builder
 
-### Danh Sách Diễn Giả
+### Nội dung các phần trình bày
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+#### 1. Hear, Think, Speak: Building a Vietnamese voice-AI contact center on AWS
 
-### Nội Dung Nổi Bật
+Anh Kiệt Trần trình bày kiến trúc một tổng đài Voice AI nói tiếng Việt. Bài toán chính là độ trễ: người gọi nói xong mà phải chờ lâu thì cuộc nói chuyện bị gượng. Theo slide, hệ thống chờ 0.3-1.8 giây để chắc là người gọi đã nói xong, sau đó LLM trả token đầu tiên sau khoảng 0.47 giây. Người gọi cũng ngắt lời AI được, còn những tiếng đệm như "vâng", "dạ" thì không bị tính là ngắt lời.
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+![Đường đi của một cuộc gọi trong hệ thống của Revve AI](/images/4-Event/event1-voice-ai.jpg)
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+*Đường đi của một cuộc gọi trong hệ thống của Revve AI*
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+Phần demo chạy trực tiếp tại chỗ. AI gọi điện phỏng vấn sơ tuyển vị trí Cloud Engineer bằng tiếng Việt, giọng nói rất tự nhiên.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+#### 2. AWS Resource Access Manager
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+Anh Long Huỳnh giới thiệu AWS Resource Access Manager (RAM), dịch vụ dùng để chia sẻ tài nguyên giữa các tài khoản trong cùng một AWS Organization. Ví dụ, một tài khoản quản lý mạng có thể tạo subnet hoặc transit gateway rồi chia sẻ cho các tài khoản khác, nên mỗi tài khoản không phải dựng lại một bộ riêng. Cách này tiết kiệm chi phí và gom việc quản trị mạng về một nơi.
 
-#### Domain-Driven Design (DDD)
+Về phân quyền, IAM policy cấp quyền cho từng người dùng và role, còn SCP đặt mức trần cho cả tài khoản. IAM policy có cấp rộng đến đâu thì quyền thực tế cũng không vượt được mức trần đó.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+![Tài khoản quản lý mạng chia sẻ subnet cho tài khoản A và B qua AWS RAM](/images/4-Event/event1-ram-shared-vpc.jpg)
 
-#### Event-Driven Architecture
+*Tài khoản quản lý mạng chia sẻ subnet cho tài khoản A và B qua AWS RAM*
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+#### 3. AWS Pentest with AWS Continuum / Security Agent
 
-#### Compute Evolution
+Anh Thịnh Nguyễn nói về việc kiểm tra bảo mật từ sớm, trước khi deploy. Công cụ review code Terraform và gắn vào pull request trên GitHub hoặc GitLab để báo lỗi ngay lúc review. Khi ứng dụng đã lên môi trường SIT/UAT, Security Agent đóng vai một người dùng thật để pentest tự động.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+![Slide về review bảo mật ngay trên pull request](/images/4-Event/event1-code-security-review.jpg)
 
-#### Amazon Q Developer
+*Slide về review bảo mật ngay trên pull request*
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+Công cụ này cũng có giới hạn. Agent bị chặn lại khi gặp MFA, sinh trắc học hoặc mTLS, và khó tìm ra lỗi logic nghiệp vụ nếu không có đủ ngữ cảnh.
 
-### Những Gì Học Được
+AWS ra mắt Continuum vào tháng 6/2026 và Security Agent hiện là một phần của dịch vụ này. Theo [tài liệu của AWS](https://docs.aws.amazon.com/securityagent/latest/userguide/cicd-pentest.html), bước pentest có thể đặt trong pipeline CI/CD ngay sau khi deploy và chặn bản phát hành lên production nếu tìm thấy lỗi từ mức nghiêm trọng đã đặt trở lên.
 
-#### Tư Duy Thiết Kế
+#### 4. Amazon Bedrock AgentCore
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+Anh Xuân An tập trung vào hai thành phần cần có khi đưa agent lên production.
 
-#### Kiến Trúc Kỹ Thuật
+Agent Runtime là nơi chạy agent. Mỗi phiên làm việc nằm trong một microVM riêng, [kết thúc phiên thì microVM bị xóa](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html) nên dữ liệu của người dùng này không lẫn sang người dùng khác. Về [chi phí](https://aws.amazon.com/bedrock/agentcore/pricing/), CPU chỉ bị tính tiền khi agent đang xử lý, thời gian chờ I/O thì không. Bộ nhớ tính theo mức dùng cao nhất.
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+![Mỗi session_id được đưa vào một microVM riêng, có ổ đĩa và bộ nhớ riêng](/images/4-Event/event1-agentcore-microvm.jpg)
 
-#### Chiến Lược Hiện Đại Hóa
+*Mỗi session_id được đưa vào một microVM riêng, có ổ đĩa và bộ nhớ riêng*
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+Memory được chia làm hai tầng. Short-term memory lưu đồng bộ nội dung cuộc trò chuyện đang diễn ra. Long-term memory chạy bất đồng bộ phía sau, rút ra những điều cần nhớ lâu như sở thích của người dùng để dùng lại ở các phiên sau.
 
-### Ứng Dụng Vào Công Việc
+#### 5. Kiro Crew
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+Đây là phần em thích nhất. Anh Khoa Kiều và anh Nghị Danh trình bày cách để AI Agent chạy 24/7, hỗ trợ review code và kiểm tra hệ thống. Kiro Crew là công cụ mã nguồn mở AWS ra mắt tháng 8/2026, cài trên máy chủ của mình để [bot Slack và các tác vụ định kỳ tiếp tục chạy](https://kiro.dev/docs/crew/running-24-7/) khi mình không ngồi trước máy.
 
-### Trải nghiệm trong event
+Phần hỏi đáp cuối giờ đi vào ba chuyện khá thực tế:
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+- Kiro Crew tạo được artifact ngay trong khung chat. Ví dụ được đưa ra là tự thu thập dữ liệu việc làm rồi vẽ biểu đồ thống kê.
+- Khi ngữ cảnh đầy khoảng 70-90%, cơ chế Auto Compact sẽ tóm tắt phần cũ để lấy lại chỗ. Tính năng Break down context cho xem từng thành phần đang dùng bao nhiêu token.
+- Memory cũ cần được dọn định kỳ, nếu không chi phí sẽ tăng dần. Agent cũng cần có guardrail để không tự ý xóa hạ tầng hay làm lộ secret và credential của máy chủ.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+![Các lớp kiểm tra một yêu cầu phải đi qua trước khi tool được chạy](/images/4-Event/event1-kiro-crew-guardrails.jpg)
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+*Các lớp kiểm tra một yêu cầu phải đi qua trước khi tool được chạy*
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+### Những điều em ghi lại sau buổi này
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+Kiến thức dùng ngoài thực tế rộng hơn nhiều so với những gì em đã biết. Bên cạnh tính năng, các phần trình bày còn nói đến những thứ phải lo khi chạy thật như độ trễ, chi phí, phân quyền và giới hạn cho AI.
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+Em cũng thấy mình cần tự tin giao lưu và chủ động kết nối hơn ở những buổi như vậy. Em cảm ơn các anh speaker và ban tổ chức đã dành thời gian chia sẻ với sinh viên.
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+![Em tại buổi meet up ngày 24/10/2026](/images/4-Event/event1-selfie.jpg)
+
+*Em tại buổi meet up ngày 24/10/2026*

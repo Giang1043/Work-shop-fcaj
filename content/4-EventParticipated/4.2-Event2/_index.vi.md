@@ -1,125 +1,101 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-11-14
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Meet up First Cloud AI Journey: Đưa AI từ prototype lên production (14/11/2026)
 
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+Buổi meet up diễn ra từ 9 giờ đến 12 giờ sáng thứ Bảy tại tầng 26, Bitexco Financial Tower, gồm 3 phần nối tiếp nhau. Phần đầu giải thích vì sao một bản thử nghiệm chạy tốt vẫn chưa dùng được trong doanh nghiệp, phần hai giới thiệu Amazon Bedrock AgentCore, phần cuối ghép lại thành một ứng dụng cụ thể. Em tham gia với vai trò người tham dự.
 
-### Mục Đích Của Sự Kiện
+### Diễn giả
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Khang Duong, thành viên FCAJ (phần 1)
+- Phần 2 không nhớ
+- Khuong Huynh và Bao Nguyen (phần 3)
 
-### Danh Sách Diễn Giả
+### Nội dung các phần trình bày
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+#### 1. From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud
 
-### Nội Dung Nổi Bật
+Khang Duong so sánh AI trong học tập với bếp nhà, còn AI trong doanh nghiệp là một chuỗi nhà hàng. Ở bếp nhà, dữ liệu sạch, ít người dùng và mục tiêu chính là độ chính xác. Ở chuỗi nhà hàng, model chỉ là công thức nấu ăn. Muốn phục vụ khách mỗi ngày còn cần data pipeline, monitoring và bốn trụ cột:
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+- Security dùng KMS để bảo vệ dữ liệu, IAM để phân quyền và Guardrails cho các rủi ro riêng của AI.
+- Scalability dựa vào Lambda, Auto Scaling và load balancer để tăng giảm theo lượng khách.
+- Reliability cần health check, retry, failover và alarm. Một cái lò hỏng thì phải có lò dự phòng.
+- Cost là trả tiền theo mức dùng, chọn đúng kích cỡ tài nguyên và dùng cache.
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+AWS lo phần hạ tầng: co giãn theo nhu cầu, có vùng dự phòng và trả tiền theo mức dùng. Amazon Bedrock cung cấp model dựng sẵn. AgentCore được ví như quản lý nhà hàng, lo Runtime, Memory và Identity.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+Lời khuyên về chi phí cũng dùng hình ảnh nhà bếp. Model lớn làm bếp trưởng (orchestrator) để chia việc, các việc lặp lại hoặc chuyên biệt giao cho model nhỏ và rẻ hơn.
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+![Model lớn làm bếp trưởng, các model nhỏ và rẻ lo từng món](/images/4-Event/event2-use-ai-wisely.jpg)
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+*Model lớn làm bếp trưởng, các model nhỏ và rẻ lo từng món*
 
-#### Domain-Driven Design (DDD)
+#### 2. Đưa AI Agent lên quy mô doanh nghiệp với Amazon Bedrock AgentCore
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+Phần này bắt đầu bằng ba thách thức khi mở rộng agent: bảo mật và khả năng mở rộng, kết nối với hệ thống thật và giữ ngữ cảnh, theo dõi và đánh giá. Ba doanh nghiệp được lấy làm ví dụ.
 
-#### Event-Driven Architecture
+Cox Automotive có nhiều thương hiệu như Autotrader và Kelley Blue Book. Agent của họ truy cập dữ liệu nhạy cảm của nhiều thương hiệu nên phải phân quyền tối thiểu, trong khi công ty chưa có môi trường chạy và kiến trúc chuẩn để mở rộng. Theo [case study của AWS](https://aws.amazon.com/solutions/case-studies/cox-auto-case-study), sau khi dùng AgentCore Runtime làm môi trường chung, thời gian triển khai một giải pháp giảm từ vài tháng xuống vài ngày.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+Mobileye có hệ thống ticket hỗ trợ nằm on-premises, AWS không truy cập vào được. Họ đặt một local orchestrator trong mạng nội bộ để lấy ticket gửi lên agent trên cloud rồi ghi câu trả lời ngược lại, nên không phải mở đường vào từ bên ngoài. Agent lấy dữ liệu của pipeline qua MCP và mọi lời gọi MCP tool đều được trace. [Bài viết trên blog AWS](https://aws.amazon.com/blogs/machine-learning/how-mobileye-transformed-support-operations-using-amazon-bedrock-agentcore/) cho biết hệ thống tự xử lý 66% số ticket và thời gian phản hồi giảm từ hàng giờ xuống khoảng 1 phút. Họ đặt mục tiêu 95% trước khi làm và kết quả đạt 98%.
 
-#### Compute Evolution
+Duolingo là ví dụ về cách đánh giá agent: chấm trên kết quả thật mà agent tạo ra (diff), không chấm câu chữ chung chung.
 
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
+Agent khó kiểm tra vì khi làm sai nó thường không báo lỗi rõ ràng. Muốn biết sai ở đâu phải theo dõi từng bước, từ request, tool call đến câu trả lời. Các cách kiểm thử được nhắc đến là code check, dùng LLM làm giám khảo (LLM-as-a-judge) và red teaming.
 
-#### Amazon Q Developer
+![Theo dõi từng bước của agent, sau đó mới chấm kết quả](/images/4-Event/event2-observe-evaluate.jpg)
 
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+*Theo dõi từng bước của agent, sau đó mới chấm kết quả*
 
-### Những Gì Học Được
+Diễn giả dặn ba điều. Bảo mật và khả năng mở rộng phải làm từ đầu. Agent chỉ có giá trị khi được nối với hệ thống và dữ liệu thật. Cuối cùng, không đo được thì không thể tin, nên phải ghi log mọi thứ và đặt mục tiêu trước khi làm.
 
-#### Tư Duy Thiết Kế
+##### Runtime và phạm vi trách nhiệm
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+Chạy agent trên máy cá nhân chỉ đủ cho lúc thử nghiệm. Khi phục vụ khách hàng qua internet thì cần AgentCore Runtime, kết hợp với Strands Agents SDK để phối hợp model và tool. AWS quản lý compute, cách ly phiên và scaling. Business rule, dữ liệu, tool và việc kiểm thử vẫn là trách nhiệm của mình.
 
-#### Kiến Trúc Kỹ Thuật
+##### Bốn chức năng của AgentCore
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+- Identity tách xác thực chiều vào (Inbound Auth) và chiều ra (Outbound Auth). Workload Access Token gắn cùng lúc hai danh tính là agent và người dùng cuối, nên hệ thống biết agent nào đang làm việc thay cho ai.
+- Gateway đứng giữa agent và API bên ngoài. Nó đổi OAuth2 token chiều vào (từ Amazon Cognito) sang workload token, rồi đổi tiếp sang token chiều ra. Token được cất trong vault và có cache.
+- Memory có short-term lưu đồng bộ đoạn chat và trạng thái phiên. Long-term được trích xuất bất đồng bộ theo các chiến lược semantic, user preferences, summarization, episodic hoặc tự định nghĩa.
+- Observability theo chuẩn OpenTelemetry, cho xem token, độ trễ, tool call và LLM call trong cùng một trace. Dữ liệu này nối sang AgentCore Evaluations để chấm chất lượng agent.
 
-#### Chiến Lược Hiện Đại Hóa
+![Short-term memory ghi đồng bộ, long-term memory được trích xuất bất đồng bộ](/images/4-Event/event2-agentcore-memory.jpg)
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+*Short-term memory ghi đồng bộ, long-term memory được trích xuất bất đồng bộ*
 
-### Ứng Dụng Vào Công Việc
+#### 3. Từ AgentCore đến ứng dụng thực tế và Langfuse
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+Khuong Huynh và Bao Nguyen đưa lý thuyết ở hai phần trước vào một hệ thống chạy được. Agent hoạt động theo vòng lặp ReAct: suy luận, gọi tool, đọc kết quả rồi suy luận tiếp. Có bốn mẫu phối hợp nhiều agent được giới thiệu là Routing/Supervisor, Sequential, Parallel và Evaluator-Optimizer.
 
-### Trải nghiệm trong event
+Hệ thống minh họa dùng FastAPI và một router chia yêu cầu về ba agent:
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+- `qa_agent` trả lời câu hỏi bằng RAG, tìm tài liệu với FAISS.
+- `ticket_agent` xử lý ticket và có cổng duyệt. Agent chỉ đưa ra đề xuất, con người duyệt thì mới thực hiện.
+- `research_agent` tìm thông tin trên web bằng Tavily.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+Langfuse ghi lại workflow và từng tool call để xem lại khi cần.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+Kiến trúc trên AWS được thiết kế multi-AZ với ALB, NAT Gateway và ECS/Fargate, image lưu ở ECR. Bedrock cung cấp model, DynamoDB lưu dữ liệu, Secrets Manager và IAM lo phần bảo mật, CloudWatch theo dõi hệ thống, Cost Explorer và Budgets theo dõi chi phí. ![Kiến trúc AWS của hệ thống minh họa](/images/4-Event/event2-aws-architecture.jpg)
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+*Kiến trúc AWS của hệ thống minh họa*
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+Lộ trình Now/Next cho biết phần nào đã có, phần nào sẽ làm. Hệ thống hiện đã giới hạn tool, có cổng duyệt, health check và tracing. Các bước tiếp theo gồm quản lý danh tính và secret, giám sát hệ thống và lập ngân sách.
 
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+### Những điều em ghi lại sau buổi này
 
-#### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+Phần cuối gom toàn bộ nội dung thành ba lớp:
+
+- Build là phần dựng agent với Strands, RAG và tool calling.
+- Control là phần giữ agent trong giới hạn bằng con người duyệt, kiểm tra dữ liệu và phân quyền tối thiểu.
+- Operate là phần vận hành, gồm bảo mật, khả năng mở rộng, độ tin cậy và chi phí.
+
+Một bản prototype thường mới có lớp Build. Hai lớp còn lại là phần việc phải làm thêm để đưa nó lên production.
+
+![Em tại buổi meet up ngày 14/11/2026](/images/4-Event/event2-selfie.jpg)
+
+*Em tại buổi meet up ngày 14/11/2026*
